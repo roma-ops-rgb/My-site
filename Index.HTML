@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Разговоры о важном</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f3f6ff;color:#17254b
+}
+header{
+ background:linear-gradient(120deg,#1646a5,#4489e9);
+ color:white;padding:20px 6%
+}
+nav{
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:12px
+}
+nav a{color:white;text-decoration:none;margin:8px}
+.hero{
+ text-align:center;padding:75px 15px;
+ background:linear-gradient(130deg,#1646a5,#64a6ff);
+ color:white
+}
+.hero h1{font-size:clamp(32px,6vw,55px)}
+.hero p{font-size:19px}
+button{
+ background:#ffcc45;border:0;padding:13px 22px;
+ border-radius:30px;font-weight:bold;
+ cursor:pointer;margin:5px
+}
+button:hover{filter:brightness(.95)}
+section{padding:40px 7%}
+h2{text-align:center}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px
+}
+.card{
+ background:white;padding:23px;border-radius:18px;
+ box-shadow:0 5px 20px #17254b12
+}
+.card span{font-size:38px}
+.card h3{color:#2456b5}
+.about{
+ background:white;text-align:center;
+ border-radius:20px;padding:25px;line-height:1.7
+}
+footer{
+ background:#173a83;color:white;
+ text-align:center;padding:25px
+}
+#message{font-weight:bold;color:#2456b5;margin-top:15px}
+.admin{
+ background:#101e3c;color:white;
+ max-width:850px;margin:35px auto;
+ padding:25px;border-radius:20px
+}
+.admin h2,.admin h3{color:#ffcc45}
+.admin input,.admin textarea{
+ width:100%;padding:13px;margin:8px 0;
+ border:0;border-radius:9px;font-size:16px
+}
+.admin textarea{min-height:90px;resize:vertical}
+.admin-item{
+ background:#20365e;padding:15px;
+ border-radius:12px;margin:12px 0
+}
+.admin-item button{font-size:13px}
+.hidden{display:none!important}
+.owner{
+ display:inline-block;background:#ffcc45;
+ color:#17254b;padding:6px 12px;
+ border-radius:20px;font-size:13px
+}
+.small{font-size:13px;color:#c6d6f5}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<h2 style="margin:0">💙 Разговоры о важном</h2>
+<div>
+<a href="#about">О проекте</a>
+<a href="#topics">Темы</a>
+<a href="#values">Ценности</a>
+</div>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Разговоры о важном</h1>
+<p>Учимся понимать мир, уважать друг друга и быть ответственными!</p>
+<button onclick="document.getElementById('topics').scrollIntoView({behavior:'smooth'})">
+Начать знакомство
+</button>
+</div>
+
+<section id="about">
+<div class="about">
+<h2>О проекте</h2>
+<p>
+«Разговоры о важном» — занятия, посвящённые
+истории, культуре, дружбе, семье и нашей стране.
+</p>
+</div>
+</section>
+
+<section id="topics">
+<h2>📚 Интересные темы</h2>
+<div class="cards" id="publicLessons"></div>
+</section>
+
+<section id="values">
+<h2>⭐ Наши ценности</h2>
+<div class="cards">
+<div class="card">❤️ Доброта</div>
+<div class="card">🤝 Уважение</div>
+<div class="card">📖 Знания</div>
+<div class="card">🌱 Ответственность</div>
+</div>
+</section>
+
+<section>
+<div class="about">
+<h2>💬 Проверь себя!</h2>
+<p>Что помогает людям лучше понимать друг друга?</p>
+<button onclick="answer(true)">Уважение и общение</button>
+<button onclick="answer(false)" style="background:#dce7ff">
+Игнорирование
+</button>
+<div id="message"></div>
+</div>
+</section>
+
+<!-- АДМИН-ПАНЕЛЬ -->
+
+<section id="admin">
+<div class="admin">
+
+<h2>👑 Панель владельца</h2>
+
+<div id="login">
+<p>Вход администратора</p>
+<input id="email" type="email"
+placeholder="Электронная почта">
+<input id="password" type="password"
+placeholder="Пароль">
+<button onclick="loginAdmin()">Войти 🔐</button>
+<p id="loginMessage"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+
+<div class="owner">👑 Владелец: Рома</div>
+<p>📧 roma.topsy@gmail.com</p>
+
+<hr>
+
+<h3>📊 Статистика</h3>
+<p>Количество уроков: <b id="count">0</b></p>
+
+<hr>
+
+<h3 id="formTitle">➕ Добавить урок</h3>
+
+<input id="lessonTitle" placeholder="Название урока">
+<textarea id="lessonDescription"
+placeholder="Описание урока"></textarea>
+
+<button onclick="saveLesson()">Сохранить урок</button>
+<button onclick="cancelEdit()" id="cancelButton"
+class="hidden" style="background:#dce7ff">
+Отмена
+</button>
+
+<hr>
+
+<h3>📚 Управление уроками</h3>
+<div id="lessonList"></div>
+
+<button onclick="logoutAdmin()" style="background:#ff8585">
+Выйти из аккаунта
+</button>
+
+</div>
+</div>
+</section>
+
+<footer>
+<p>💙 Разговоры о важном</p>
+<p>Учимся, размышляем, создаём будущее!</p>
+<p>Владелец сайта: Рома</p>
+</footer>
+
+<script>
+
+// ДАННЫЕ ВЛАДЕЛЬЦА
+const OWNER_EMAIL = "roma.topsy@gmail.com";
+const ADMIN_PASSWORD = "Roma2026";
+
+// Начальные уроки
+const defaultLessons = [
+{title:"🇷🇺 Моя Родина",
+description:"История, культура и традиции нашей страны."},
+{title:"🤝 Дружба",
+description:"Почему важно поддерживать и уважать друг друга?"},
+{title:"🌍 Береги природу",
+description:"Как каждый из нас может помочь окружающему миру?"},
+{title:"👨‍👩‍👧 Семья",
+description:"Семейные ценности, забота и взаимопонимание."},
+{title:"🚀 Будущее",
+description:"Мечты, профессии и новые технологии."},
+{title:"❤️ Доброта",
+description:"Почему добрые поступки делают мир лучше?"}
+];
+
+let lessons = JSON.parse(
+localStorage.getItem("importantLessons") || "null"
+) || defaultLessons;
+
+let editingIndex = -1;
+let isAdmin = false;
+
+function answer(correct){
+document.getElementById("message").textContent =
+correct
+? "Верно! Важно слушать и уважать друг друга ❤️"
+: "Попробуй ещё раз! 😊";
+}
+
+function loginAdmin(){
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+
+if(email === OWNER_EMAIL && password === ADMIN_PASSWORD){
+isAdmin = true;
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+renderAdmin();
+}else{
+document.getElementById("loginMessage").textContent =
+"Неверная почта или пароль!";
+}
+}
+
+function logoutAdmin(){
+isAdmin = false;
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+document.getElementById("password").value = "";
+document.getElementById("email").value = "";
+cancelEdit();
+}
+
+function saveData(){
+localStorage.setItem("importantLessons",JSON.stringify(lessons));
+renderPublic();
+renderAdmin();
+}
+
+function saveLesson(){
+if(!isAdmin)return;
+
+const title = document.getElementById("lessonTitle").value.trim();
+const description = document.getElementById("lessonDescription").value.trim();
+
+if(!title || !description){
+alert("Заполни название и описание!");
+return;
+}
+
+if(editingIndex === -1){
+lessons.push({title,description});
+}else{
+lessons[editingIndex] = {title,description};
+}
+
+cancelEdit();
+saveData();
+}
+
+function editLesson(index){
+if(!isAdmin)return;
+
+editingIndex = index;
+document.getElementById("lessonTitle").value = lessons[index].title;
+document.getElementById("lessonDescription").value = lessons[index].description;
+document.getElementById("formTitle").textContent = "✏️ Редактировать урок";
+document.getElementById("cancelButton").classList.remove("hidden");
+document.getElementById("lessonTitle").scrollIntoView({behavior:"smooth"});
+}
+
+function deleteLesson(index){
+if(!isAdmin)return;
+
+if(confirm("Точно удалить этот урок?")){
+lessons.splice(index,1);
+cancelEdit();
+saveData();
+}
+}
+
+function cancelEdit(){
+editingIndex = -1;
+document.getElementById("lessonTitle").value = "";
+document.getElementById("lessonDescription").value = "";
+document.getElementById("formTitle").textContent = "➕ Добавить урок";
+document.getElementById("cancelButton").classList.add("hidden");
+}
+
+function safeHTML(text){
+return String(text).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+function renderPublic(){
+document.getElementById("publicLessons").innerHTML =
+lessons.map(lesson=>`
+<div class="card">
+<span>📘</span>
+<h3>${safeHTML(lesson.title)}</h3>
+<p>${safeHTML(lesson.description)}</p>
+</div>
+`).join("");
+}
+
+function renderAdmin(){
+if(!isAdmin)return;
+
+document.getElementById("count").textContent = lessons.length;
+
+document.getElementById("lessonList").innerHTML =
+lessons.map((lesson,index)=>`
+<div class="admin-item">
+<h3>${safeHTML(lesson.title)}</h3>
+<p>${safeHTML(lesson.description)}</p>
+<button onclick="editLesson(${index})">✏️ Изменить</button>
+<button onclick="deleteLesson(${index})"
+style="background:#ff8585">🗑️ Удалить</button>
+</div>
+`).join("") || "<p>Уроков пока нет.</p>";
+}
+
+renderPublic();
+
+</script>
+
+</body>
+</html>
